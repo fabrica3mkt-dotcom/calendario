@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Calendário de Conteúdo — Kopenhagen Tauste Taubaté</title>
+<meta name="claude:search" content="Calendário de conteúdo para Instagram de uma loja de chocolates: grade do mês em células brancas e finas, pronta para receber o título de cada post, uma etiqueta de formato e o status (estático, carrossel ou reels). Dezembro e janeiro, ainda sem publicações. Clique em um dia programado para ver o preview e a legenda e copiá-la. Visual de planner de agência, sempre claro: fundo bege e tipografia Poppins.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio e organizado, planner de agência entregue ao cliente
+   IDEA: o calendário do mês da agência FBK3, mesmo modelo usado nos outros clientes
+   PICTURE: a grade do mês com os títulos dos posts, e o preview no celular no painel ao lado
+   COLOUR and TYPE: fundo bege-pedra, cartões brancos, vinho de destaque, verde e laranja por formato; artes em tons de chocolate e dourado; Poppins
+   LAYOUT: rótulo, título grande, aba do mês com contador, legenda, grade à esquerda e painel à direita */
+:root,:root[data-theme]{color-scheme:light;--bg:#ecebe6;--card:#fff;--ink:#1f1b17;--mute:#6f6a63;--line:#e4e1db;--wine:#a8113a;--est:#a8113a;--car:#2f6b57;--ree:#cc6e0a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:clamp(36px,5vw,60px) 0 0}
+.eyebrow{color:var(--wine);font-size:12.5px;font-weight:500;margin:0 0 8px}
+h1{font-size:clamp(27px,3.6vw,38px);line-height:1.1;margin:0 0 10px;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+.lead{color:var(--mute);margin:0;max-width:56ch;font-size:14.5px}
+.tabs{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-top:34px}
+.tabl{display:flex;gap:22px;flex-wrap:wrap}.tab{font:inherit;font-weight:600;font-size:14px;padding:0 0 11px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);cursor:pointer;min-height:36px}.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--wine)}.tab:focus-visible{outline:2px solid var(--wine)}
+.cnt{color:var(--mute);font-size:13px;padding-bottom:11px}.cnt b{color:var(--wine);font-weight:600}
+.mes{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}.mb{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px}.mb[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}.mb:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 18px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--mute);font:inherit;font-size:12px;cursor:pointer;padding:6px 0;min-height:32px}
+.chip[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.ic{flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(31,27,23,.04),0 8px 24px -12px rgba(31,27,23,.08)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wd{font-size:11.5px;font-weight:500;color:var(--mute);text-align:center;padding:12px 0 11px;border-bottom:1px solid var(--line)}
+.day{min-height:108px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 9px 10px;font-size:12px;color:#b3ada5;background:none;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-family:inherit;border-top:0;border-left:0;transition:background .15s}
+.cal>:nth-child(7n){border-right:0}
+.cal>:nth-last-child(-n+7){border-bottom:0}
+.n{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;line-height:20px}
+.n b{font-weight:500}
+.day.today .n b{background:var(--wine);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-weight:600;margin:-1px 0 0 -3px}
+.day.has{cursor:pointer;color:var(--ink)}
+.day.has .n b{font-weight:600}
+.day.has:hover{background:#faf9f6}
+.day.sel{background:color-mix(in srgb,var(--c) 5%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,#fff)}
+.day:focus-visible{outline:2px solid var(--wine);outline-offset:-2px}
+.ttl{font-size:11.5px;font-weight:500;line-height:1.38;color:var(--ink);width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}
+.tg{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:6px;padding:2px 7px 2px 6px;white-space:nowrap}
+.tg::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.day.dim{opacity:.3}
+.ft{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.st{font-style:normal;font-size:10px;font-weight:500;white-space:nowrap;color:var(--mute)}
+.st.A{color:#8a847c}.st.G{color:#2f6b57}.st.R{color:#a35608}
+@media(max-width:600px){.day{min-height:60px;padding:6px 5px}.ttl,.st{display:none}.tg{font-size:0;padding:0;width:7px;height:7px;background:var(--c);border-radius:50%}.tg::before{display:none}.day.today .n b{width:20px;height:20px}}
+#det{position:sticky;top:16px;padding:22px 22px 24px}
+@media(max-width:900px){#det{position:static}}
+.empty-st{color:var(--mute);text-align:center;padding:96px 16px;font-size:13.5px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px;font-size:12.5px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
+.kv dd.c{color:var(--c)}
+#det h3{font-size:18px;line-height:1.3;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+.phone{background:#151412;border-radius:30px;padding:7px;max-width:232px;margin:4px auto 20px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -16px rgba(31,27,23,.35)}
+.ig{display:flex;align-items:center;gap:7px;color:#fff;font-size:11px;font-weight:500;padding:6px 8px 8px}
+.av{width:20px;height:20px;border-radius:50%;background:#4a2a1a;display:grid;place-items:center;font-size:9.5px;box-shadow:0 0 0 1.5px #151412,0 0 0 3px #c8a25a}
+.art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(165deg,var(--a1),var(--a2));color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.art.reel{aspect-ratio:9/16}
+.art.vid{padding:0;background:#000}.art.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art .big{font-size:19px;line-height:1.15;font-weight:700;text-wrap:balance;position:relative;letter-spacing:-.01em}
+.art .sub{font-size:11.5px;opacity:.85;margin-top:6px;position:relative}
+.art .bb{position:absolute;right:-34px;top:-26px;width:170px;opacity:.14}
+.art .brand{position:absolute;left:16px;top:16px;font-size:10px;font-weight:500;background:rgba(255,255,255,.16);padding:3px 9px;border-radius:99px}
+.art .play{position:absolute;inset:0;margin:auto;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.art.pics{padding:0;background:#000;aspect-ratio:3/4;display:flex;flex-direction:row;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.art.pics img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.dots{display:flex;gap:4px;justify-content:center;padding-top:8px}.dots i{width:5px;height:5px;border-radius:50%;background:#555}.dots i:first-child{background:#3fa9f5}
+h4{margin:18px 0 8px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.txt{white-space:pre-wrap;font-size:13.5px;line-height:1.6;color:#3a352f}
+ol.sl{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5;color:#3a352f}ol.sl li{margin:5px 0;padding-left:2px}ol.sl li::marker{color:var(--mute);font-size:12px}
+.cp{font:inherit;font-size:11.5px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer;min-height:30px;transition:border-color .15s}
+.cp:hover{border-color:#cfcac2}
+.cp:focus-visible,.chip:focus-visible{outline:2px solid var(--wine)}
+@media(prefers-reduced-motion:no-preference){#det .in{animation:f .25s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:28px 16px 44px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">Planejamento de conteúdo</p>
+<h1>Kopenhagen Tauste Taubaté — calendário de dezembro e janeiro</h1>
+<p class="lead">Rascunho para aprovação. Clique em qualquer dia com publicação marcada para ver o preview e a legenda planejada.</p>
+<div class="tabs"><div class="tabl" role="tablist" id="lojas"></div><div class="cnt" id="count"></div></div>
+<div class="mes" id="meses" role="tablist" aria-label="Mês"></div>
+<div class="legend" id="legend"></div>
+</div></header>
+
+<main class="wrap">
+<div class="grid2">
+<section aria-label="Calendário do mês">
+  <div class="box"><div class="cal" id="cal"></div></div>
+</section>
+<aside class="box" id="det" aria-live="polite"></aside>
+</div>
+</main>
+
+<footer>Planejamento — Agência FBK3</footer>
+
+<script>
+{
+const md=f=>f;
+const F={E:{n:'Estático',c:'var(--est)'},C:{n:'Carrossel',c:'var(--car)'},R:{n:'Reels',c:'var(--ree)'}};
+const LJ={T:{n:'Tauste Taubaté',u:'kopenhagentauste',h:'#KopenhagenTauste'}};let cur='T';
+const BASE=['#Kopenhagen','#Taubate'];
+const NOME='Kopenhagen Tauste Taubaté';
+const lj=t=>String(t).replaceAll('Kopenhagen GRU',NOME);
+const vis=()=>P.filter(p=>!p.l||p.l==cur);
+const CT='📲 WhatsApp da loja';
+/* Publicações de dezembro: formato de cada item igual ao do calendário Kop Gru
+   {d:dia,f:'E'|'C'|'R',st:'Gravado'|'A gravar'|'A definir',t:título,big,sub,a:[cor1,cor2],sl:[telas/roteiro],cap:legenda,h:[hashtags]} */
+const PD=[
+{d:7,f:'R',st:'Postado',ca:'já postado em 07/12',v:'mini-trufas-desconto',t:'Mini trufas com desconto progressivo',big:'Quanto mais trufas, maior o desconto',sub:'Até 40% OFF em dezembro',a:['#a8113a','#5b1222'],
+sl:['Gancho: "Ainda está escolhendo os presentes de fim de ano? As trufas são uma opção deliciosa e você pode montar um kit do seu jeito."','Narrado: "Temos vários sabores: Língua de Gato, ao leite, branco, coco, crocante, cereja, morango e outras opções para combinar."','"E neste mês de dezembro, quanto mais trufas você escolher, maior o desconto:"','Na tela: 10 unidades, 10% off · 20 unidades, 20% off · 30 unidades, 30% off · 40 unidades, 40% off'],
+cap:`Seleção de mini trufas COM desconto! Na Kopenhagen, a promoção funciona assim: quanto mais unidades você escolhe, maior o desconto!
+
+• 10 unidades: 10% OFF
+• 20 unidades: 20% OFF
+• 30 unidades: 30% OFF
+• 40 unidades: 40% OFF
+
+Uma ótima oportunidade para garantir seus chocolates favoritos e deixar os presentes de dezembro ainda mais personalizados.`,h:[]},
+{d:17,f:'R',st:'A definir',t:'Post da bolsa',big:'Post da bolsa',sub:'Kopenhagen Tauste Taubaté',a:['#3b2116','#c8a25a'],
+sl:['Formato, roteiro e legenda a confirmar'],
+cap:`Legenda a definir.`,h:[]},
+{d:18,f:'R',st:'Em edição',t:'Amigo secreto: chocolate não tem erro',big:'Amigo secreto e ainda não sabe o que dar?',sub:'Chocolate não tem erro',a:['#2f6b57','#a8113a'],
+sl:['Gancho: "Amigo secreto e você ainda não sabe o que dar? Chocolate não tem erro."','"Na Kopenhagen, você encontra diferentes opções para surpreender: trufas de vários sabores para escolher, chocolates e até caixas temáticas."','Fechamento: "Passe na Kopenhagen do Tauste e escolha um presente especial para o seu amigo secreto."'],
+cap:`Amigo secreto e você ainda não sabe o que dar? Chocolate não tem erro. 🎁🍫
+Trufas de vários sabores, chocolates e até caixas temáticas para surpreender.
+
+Passe na Kopenhagen do Tauste e escolha um presente especial para o seu amigo secreto.`,h:['#AmigoSecreto','#AmigoOculto','#PresenteDeNatal']},
+{d:16,f:'R',st:'Gravado',v:'chocotone-por-dentro',t:'Chocotone por dentro',big:'Será que ele é assim por dentro também?',sub:'Vamos abrir um chocotone juntos',a:['#3b2116','#8a5a32'],
+sl:['Gancho: "Nessa época do ano, a gente vê muito chocotone bonito nas propagandas… mas será que ele é assim por dentro também?"','"Vamos abrir um juntos?"','Abrindo e cortando o chocotone em câmera próxima, mostrando a massa e o chocolate'],
+cap:`Chocotone bonito na propaganda todo mundo já viu… mas e por dentro? 👀🍫
+Abrimos um juntos pra você ver de perto.
+
+📍 Kopenhagen Tauste Taubaté`,h:['#Chocotone','#Panetone','#Natal']},
+{d:15,f:'C',st:'Postado',im:['kit-1','kit-2','kit-3','kit-4','kit-5'],ca:'já postado em 15/12',t:'Kits presenteáveis',big:'Kits presenteáveis',sub:'Natal Kopenhagen',a:['#a8113a','#c8a25a'],
+cap:`O Natal está chegando, e os clássicos da Kopenhagen ganharam combinações especiais para presentear! 🎁
+
+Do Língua de Gato ao Chokonut, são kits que reúnem os sabores mais amados da marca.
+
+Escolha o seu favorito e surpreenda neste Natal!`,h:[]},
+{d:19,f:'E',st:'A definir',ca:'não precisa, é arte',t:'Horários especiais de fim de ano',big:'Horários especiais de fim de ano',sub:'Confirmar horários com a loja',a:['#3b2116','#c8a25a'],
+cap:`Legenda a definir quando os horários de Natal e Ano Novo da loja forem confirmados.`,h:[]},
+{d:21,f:'R',st:'Em edição',t:'O melhor pedaço do Natal',big:'O melhor pedaço do ano',sub:'Natal Kopenhagen',a:['#5b1222','#a8113a'],
+sl:['Duração: aproximadamente 55 a 60 segundos','Cena 1, prateleiras (0–8s): escolhe um produto e olha para a câmera. Fala: "Tem presente que a gente escolhe já imaginando o sorriso de quem vai receber."','Cena 2, prateleiras (8–20s): planos fechados de chocolates e panetones. Narração: "No Natal, essa escolha ganha um sabor especial. Pode ser o chocolate preferido, um panetone para dividir à mesa ou aquele presente que faz alguém perceber: você lembrou de mim."','Cena 3, mesa (20–34s): prepara a embalagem, amarra um laço e corta o panetone. Narração: "Porque presentear é mais do que entregar algo bonito. É transformar carinho em um momento, criar uma lembrança gostosa e dividir um pedacinho do que faz essa época ser tão especial."','Cena 4, mesa (34–47s): serve um pedaço de panetone ou escolhe um chocolate para o café. Narração: "E, no meio de escolher para todo mundo, não se esqueça de você. Você também merece abrir uma embalagem, fazer uma pausa e aproveitar um pedaço só seu."','Cena 5, prateleiras ou mesa (47–60s): produtos em destaque e a marca. Fala: "Neste Natal, escolha com carinho, compartilhe bons momentos e guarde o melhor pedaço para você também. Kopenhagen. O melhor pedaço do ano."'],
+cap:`Tem presente que a gente escolhe já imaginando o sorriso de quem vai receber. 🎄🤎
+Neste Natal, escolha com carinho, compartilhe bons momentos e guarde o melhor pedaço para você também.
+
+Kopenhagen. O melhor pedaço do ano.
+📍 Kopenhagen Tauste Taubaté`,h:['#Natal','#Panetone','#PresenteDeNatal']}
+];
+const PJ=[];
+const MS=[{y:2026,m:11,n:'dezembro',l:'Dezembro 2026',p:PD},{y:2027,m:0,n:'janeiro',l:'Janeiro 2027',p:PJ}];
+let mi=(()=>{const t=new Date();return t.getFullYear()==2027?1:0})(),Y,M,MES,P,TD;
+const setM=()=>{({y:Y,m:M,n:MES,p:P}=MS[mi]);const t=new Date();TD=t.getFullYear()==Y&&t.getMonth()==M?t.getDate():0};setM();
+const on={E:1,C:1,R:1};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let byDay={};
+const wk=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const cal=document.getElementById('cal'),det=document.getElementById('det'),legend=document.getElementById('legend');
+let sel=null;
+const empty=()=>{det.innerHTML=vis().length?'<div class="empty-st">Selecione um dia no calendário<br>para ver os detalhes do post.</div>':`<div class="empty-st">Nenhuma publicação programada<br>para ${MES} ainda.</div>`};
+const tags=p=>[...BASE,LJ[cur].h,...p.h.slice(0,2)].join(' ');
+const ic=k=>`<i class="ic" style="--c:${F[k].c}"></i>`;
+const bb='<svg class="bb" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5"><circle cx="50" cy="50" r="40" fill="#fff" fill-opacity=".35"/><path d="M22 46c10-10 18 10 28 0s18 10 28 0"/></svg>';
+const capt=d=>{const x=new Date(Y,M,d-2);return `até ${x.getDate()}/${String(x.getMonth()+1).padStart(2,'0')}`};
+function render(){
+  const V=vis();byDay={};V.forEach(p=>byDay[p.d]=p);
+  document.getElementById('lojas').innerHTML=Object.entries(LJ).map(([k,v])=>`<button class="tab" role="tab" data-l="${k}" aria-selected="${k==cur}">${v.n}</button>`).join('');
+  document.getElementById('meses').innerHTML=MS.map((x,i)=>`<button class="mb" role="tab" data-m="${i}" aria-selected="${i==mi}">${x.l}</button>`).join('');
+  document.getElementById('count').innerHTML=`<b>${V.length}</b> ${V.length==1?'publicação programada':'publicações programadas'}`;
+  legend.innerHTML=Object.entries(F).map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${!!on[k]}">${ic(k)}${v.n}</button>`).join('');
+  const first=new Date(Y,M,1).getDay(),n=new Date(Y,M+1,0).getDate();
+  let h=wk.map(w=>`<div class="wd">${w}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div class="day"></div>';
+  for(let d=1;d<=n;d++){const p=byDay[d];
+    if(p){const v=F[p.f];h+=`<button class="day has${on[p.f]?'':' dim'}${sel==d?' sel':''}${d==TD?' today':''}" data-d="${d}" style="--c:${v.c}" aria-label="${d} de ${MES}, ${v.n}: ${esc(p.t)}"><span class="n"><b>${d}</b></span><span class="ttl">${esc(p.t)}</span><span class="ft"><span class="tg">${v.n}</span>${p.st?`<em class="st ${p.st=='Gravado'||p.st=='Postado'?'G':p.st=='A gravar'||p.st=='Em edição'?'R':'A'}">${p.st=='Gravado'||p.st=='Postado'?'✓ '+p.st.toLowerCase():esc(p.st.toLowerCase())}</em>`:''}</span></button>`}
+    else h+=`<div class="day${d==TD?' today':''}"><span class="n"><b>${d}</b></span></div>`}
+  const tail=(7-(first+n)%7)%7;for(let i=0;i<tail;i++)h+='<div class="day"></div>';
+  cal.innerHTML=h;
+}
+function show(d){
+  sel=d;const p=byDay[d],v=F[p.f];render();
+  const art=`<div class="phone"><div class="ig"><span class="av">K</span>${LJ[cur].u}</div>
+  ${p.im?`<div class="art pics" tabindex="0" aria-label="Fotos do post, role para o lado">${p.im.map((x,i)=>`<img src="${md(x+'.jpg')}" alt="Foto ${i+1} do post" loading="lazy">`).join('')}</div>`:p.v?`<div class="art reel vid"><video src="${md(p.v+'.mp4')}" poster="${md(p.v+'.jpg')}" controls playsinline preload="none"></video></div>`:`<div class="art${p.f=='R'?' reel':''}" style="--a1:${p.a[0]};--a2:${p.a[1]}">${bb}<span class="brand">${esc(NOME)}</span>${p.f=='R'?'<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></span>':''}<div class="big">${esc(lj(p.big))}</div><div class="sub">${esc(lj(p.sub))}</div></div>`}
+  ${p.f=='C'&&(p.im||p.sl)?`<div class="dots">${(p.im||p.sl).map(()=>'<i></i>').join('')}</div>`:''}</div>`;
+  const rf=p.ref?`<h4>Referência</h4><a class="txt" href="${esc(p.ref)}" target="_blank" rel="noopener" style="color:var(--wine);overflow-wrap:anywhere">${esc(p.ref)}</a>`:'';
+  const sl=p.sl&&p.f=='C'?`<h4>Telas do carrossel</h4><ol class="sl">${p.sl.map(s=>`<li>${esc(lj(s))}</li>`).join('')}</ol>`:'';
+  const ht=p.h&&p.h.length?`<h4>Hashtags <button class="cp" data-copy="h">Copiar</button></h4><div class="txt" style="color:var(--wine)">${esc(tags(p))}</div>`:'';
+  det.innerHTML=`<div class="in" style="--c:${v.c}"><h3>${esc(p.t)}</h3><dl class="kv"><dt>Loja</dt><dd>${esc(LJ[cur].n)}</dd><dt>Data</dt><dd>${wk[new Date(Y,M,d).getDay()]}, ${d} de ${MES}</dd><dt>Formato</dt><dd class="c">${v.n}</dd><dt>Status</dt><dd>${esc(p.st||'Programado')}</dd><dt>Captação</dt><dd>${esc(p.ca||capt(d))}</dd></dl>${art}${sl}${rf}
+  <h4>Legenda <button class="cp" data-copy="cap">Copiar</button></h4><div class="txt">${esc(lj(p.cap||''))}</div>${ht}</div>`;
+  if(matchMedia('(max-width:900px)').matches)det.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('click',async e=>{
+  const mb=e.target.closest('[data-m]');if(mb){mi=+mb.dataset.m;setM();sel=null;render();empty();return}
+  const tb=e.target.closest('[data-l]');if(tb){cur=tb.dataset.l;sel=null;render();empty();return}
+  const c=e.target.closest('.chip');if(c){const k=c.dataset.f;on[k]=on[k]?0:1;render();return}
+  const b=e.target.closest('[data-d]');if(b){show(+b.dataset.d);return}
+  const cp=e.target.closest('.cp');if(cp&&sel){const p=byDay[sel];const t=cp.dataset.copy=='cap'?lj(p.cap||''):tags(p);
+    try{await navigator.clipboard.writeText(t);cp.textContent='Copiado!'}catch(_){cp.textContent='Selecione e copie'}setTimeout(()=>cp.textContent='Copiar',1600)}
+});
+render();empty();
+}
+</script>
+</body>
+</html>
