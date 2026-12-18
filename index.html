@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendário de Conteúdo — Fábula's</title>
+<meta name="claude:search" content="Calendário de conteúdo para o Instagram de uma cafeteria: grade de dezembro e janeiro com o título de cada Reels, carrossel ou post estático, formato e status. Clique em um dia para ver o preview no celular e a legenda, aprovar ou reprovar o post e enviar as respostas pelo WhatsApp. Visual de planner de agência, claro, fundo bege e tipografia Poppins.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio e organizado, planner de agência entregue ao cliente
+   IDEA: o calendário do mês da agência FBK3, mesmo modelo usado nos outros clientes
+   PICTURE: a grade do mês com os títulos dos posts, e o preview no celular no painel ao lado
+   COLOUR and TYPE: fundo bege-pedra, cartões brancos, café de destaque, verde e laranja por formato; artes em tons de café e caramelo; Poppins
+   LAYOUT: rótulo, título grande, aba do mês com contador, legenda, grade à esquerda e painel à direita */
+:root,:root[data-theme]{color-scheme:light;--bg:#ecebe6;--card:#fff;--ink:#1f1b17;--mute:#6f6a63;--line:#e4e1db;--wine:#8a4318;--est:#8a4318;--car:#2f6b57;--ree:#cc6e0a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:clamp(36px,5vw,60px) 0 0}
+.eyebrow{color:var(--wine);font-size:12.5px;font-weight:500;margin:0 0 8px}
+h1{font-size:clamp(27px,3.6vw,38px);line-height:1.1;margin:0 0 10px;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+.lead{color:var(--mute);margin:0;max-width:56ch;font-size:14.5px}
+.tabs{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-top:34px}
+.tabl{display:flex;gap:22px;flex-wrap:wrap}.tab{font:inherit;font-weight:600;font-size:14px;padding:0 0 11px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);cursor:pointer;min-height:36px}.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--wine)}.tab:focus-visible{outline:2px solid var(--wine)}
+.cnt{color:var(--mute);font-size:13px;padding-bottom:11px}.cnt b{color:var(--wine);font-weight:600}
+.mes{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}.mb{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px}.mb[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}.mb:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 18px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--mute);font:inherit;font-size:12px;cursor:pointer;padding:6px 0;min-height:32px}
+.chip[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.ic{flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(31,27,23,.04),0 8px 24px -12px rgba(31,27,23,.08)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wd{font-size:11.5px;font-weight:500;color:var(--mute);text-align:center;padding:12px 0 11px;border-bottom:1px solid var(--line)}
+.day{min-height:108px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 9px 10px;font-size:12px;color:#b3ada5;background:none;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-family:inherit;border-top:0;border-left:0;transition:background .15s}
+.cal>:nth-child(7n){border-right:0}
+.cal>:nth-last-child(-n+7){border-bottom:0}
+.n{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;line-height:20px}
+.n b{font-weight:500}
+.day.today .n b{background:var(--wine);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-weight:600;margin:-1px 0 0 -3px}
+.day.has{cursor:pointer;color:var(--ink)}
+.day.has .n b{font-weight:600}
+.day.has:hover{background:#faf9f6}
+.day.sel{background:color-mix(in srgb,var(--c) 5%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,#fff)}
+.day:focus-visible{outline:2px solid var(--wine);outline-offset:-2px}
+.ttl{font-size:11.5px;font-weight:500;line-height:1.38;color:var(--ink);width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}
+.tg{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:6px;padding:2px 7px 2px 6px;white-space:nowrap}
+.tg::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.day.dim{opacity:.3}
+.ft{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.st{font-style:normal;font-size:10px;font-weight:500;white-space:nowrap;color:var(--mute)}
+.st.A{color:#8a847c}.st.G{color:#2f6b57}.st.R{color:#a35608}
+@media(max-width:600px){.day{min-height:60px;padding:6px 5px}.ttl,.st{display:none}.tg{font-size:0;padding:0;width:7px;height:7px;background:var(--c);border-radius:50%}.tg::before{display:none}.day.today .n b{width:20px;height:20px}}
+#det{position:sticky;top:16px;padding:22px 22px 24px}
+@media(max-width:900px){#det{position:static}}
+.empty-st{color:var(--mute);text-align:center;padding:96px 16px;font-size:13.5px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px;font-size:12.5px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
+.kv dd.c{color:var(--c)}
+#det h3{font-size:18px;line-height:1.3;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+.phone{background:#151412;border-radius:30px;padding:7px;max-width:232px;margin:4px auto 20px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -16px rgba(31,27,23,.35)}
+.ig{display:flex;align-items:center;gap:7px;color:#fff;font-size:11px;font-weight:500;padding:6px 8px 8px}
+.av{width:20px;height:20px;border-radius:50%;background:#6b3a1f;display:grid;place-items:center;font-size:9.5px;box-shadow:0 0 0 1.5px #151412,0 0 0 3px #d9b38c}
+.art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(165deg,var(--a1),var(--a2));color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.gal{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#000}
+.gal .tr{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal .tr::-webkit-scrollbar{display:none}
+.gal .sd{flex:0 0 100%;height:100%;scroll-snap-align:start;min-width:0}.gal .sd img,.gal .sd video{width:100%;height:100%;object-fit:cover;display:block}
+.gal .nv{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1f1b17;font:600 15px/1 Poppins,sans-serif;cursor:pointer;display:grid;place-items:center}.gal .pv{left:8px}.gal .nx{right:8px}
+.art.reel{aspect-ratio:9/16}
+.art.vid{padding:0;background:#000}.art.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art .big{font-size:19px;line-height:1.15;font-weight:700;text-wrap:balance;position:relative;letter-spacing:-.01em}
+.art .sub{font-size:11.5px;opacity:.85;margin-top:6px;position:relative}
+.art .bb{position:absolute;right:-30px;top:-20px;width:170px;opacity:.14}
+.art .brand{position:absolute;left:16px;top:16px;font-size:10px;font-weight:500;background:rgba(255,255,255,.16);padding:3px 9px;border-radius:99px}
+.art .play{position:absolute;inset:0;margin:auto;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.dots{display:flex;gap:4px;justify-content:center;padding-top:8px}.dots i{width:5px;height:5px;border-radius:50%;background:#555}.dots i:first-child{background:#3fa9f5}
+h4{margin:18px 0 8px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.txt{white-space:pre-wrap;font-size:13.5px;line-height:1.6;color:#3a352f}
+.rt p{margin:0 0 9px;font-size:13.5px;line-height:1.6;color:#3a352f}
+ol.sl{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5;color:#3a352f}ol.sl li{margin:5px 0;padding-left:2px}ol.sl li::marker{color:var(--mute);font-size:12px}
+.cp{font:inherit;font-size:11.5px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer;min-height:30px;transition:border-color .15s}
+.cp:hover{border-color:#cfcac2}
+.cp:focus-visible,.chip:focus-visible{outline:2px solid var(--wine)}
+@media(prefers-reduced-motion:no-preference){#det .in{animation:f .25s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+.apv{display:flex;gap:8px;margin:0 0 8px}.ab{flex:1;font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 10px;cursor:pointer;min-height:44px}
+.ab[data-ap=ok][aria-pressed=true]{background:#2f6b57;border-color:#2f6b57;color:#fff}.ab[data-ap=no][aria-pressed=true]{background:#a8113a;border-color:#a8113a;color:#fff}.ab:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.snd{display:flex;align-items:center;gap:10px;margin:8px 0 4px;flex-wrap:wrap}.msg{font-size:12.5px;color:var(--mute)}
+.cm{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:70px;resize:vertical}
+.ok{color:#2f6b57!important}.no{color:#a8113a!important}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:13px;color:var(--mute)}
+.bar b{color:var(--ink);font-weight:600}.bar .bt{display:flex;gap:8px;flex-wrap:wrap}
+.wa{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:10px;padding:9px 14px;min-height:40px;background:var(--ink);color:#fff;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.wa.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:28px 16px 44px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">Planejamento de conteúdo</p>
+<h1>Fábula's — calendário de dezembro e janeiro</h1>
+<p class="lead">Rascunho para aprovação. Clique em um dia, veja o preview e a legenda e toque em Aprovar ou Reprovar. No fim, envie as respostas pelo WhatsApp.</p>
+<div class="tabs"><div class="tabl" role="tablist" id="lojas"></div><div class="cnt" id="count"></div></div>
+<div class="mes" id="meses" role="tablist" aria-label="Mês"></div>
+<div class="legend" id="legend"></div>
+<div class="bar" id="bar"></div>
+</div></header>
+
+<main class="wrap">
+<div class="grid2">
+<section aria-label="Calendário do mês">
+  <div class="box"><div class="cal" id="cal"></div></div>
+</section>
+<aside class="box" id="det" aria-live="polite"></aside>
+</div>
+</main>
+
+<footer>Planejamento — Agência FBK3</footer>
+
+<script>
+{
+const F={E:{n:'Estático',c:'var(--est)'},C:{n:'Carrossel',c:'var(--car)'},R:{n:'Reels',c:'var(--ree)'}};
+const LJ={F:{n:"Fábula's",u:"Fábula's",h:''}};let cur='F';
+const BASE=[];
+const NOME="Fábula's";
+const lj=t=>String(t);
+const vis=()=>P.filter(p=>!p.l||p.l==cur);
+/* Publicações de dezembro
+   {d:dia,f:'E'|'C'|'R',st:status,t:título,big,sub,a:[cor1,cor2],rt:[roteiro],cap:legenda,h:[hashtags]} */
+const PD=[
+{d:8,f:'R',st:'Postado',ca:'já postado em 08/12',v:'sanduiche',t:'Sanduíche de carne desfiada',big:'O sanduíche que você não sabia que precisava',sub:'Carne desfiada e pão de fermentação natural',a:['#a8693c','#4a2a17'],
+cap:`Você precisa provar. 😱🤤
+
+Carne desfiada suculenta, creme de queijo cremosinho, salada fresca e o nosso pão de fermentação natural, crocante por fora e macio por dentro.
+
+É daqueles que pedem uma pausa sem pressa (e uma coquinha pra acompanhar).
+
+📍 Prç. Dr. Barbosa de Oliveira, 317 - Centro, Taubaté`,h:[]},
+{d:9,f:'C',st:'Postado',ca:'já postado em 09/12',m:['iced.mp4','iced1.jpg','iced2.jpg','iced3.jpg'],t:'Iced cappuccino',big:'Iced cappuccino',sub:'',a:['#a8693c','#4a2a17'],
+cap:`ICED CAPPUCCINO ☕🤎
+
+Cremoso, geladinho e com aquele sabor irresistível de café! Uma pausa refrescante para deixar seu dia ainda mais gostoso.
+
+Já experimentou o nosso? ✨Esperamos por você no Fábulas Café!`,h:[]},
+{d:10,f:'R',st:'Postado',ca:'postado em 10/12',v:'feira',t:'Última feira de artesanato do ano (19 e 20/12)',big:'Nossa última feira do ano',sub:'19 e 20 de dezembro',a:['#b5773f','#5a3320'],
+rt:['Ao longo de 2026, nossas feiras de artesanato foram palco de encontros, criatividade e muitas histórias.','E ainda temos mais um encontro marcado! Nossa última feira do ano acontece nos dias 19 e 20 de dezembro.','Queremos agradecer a cada pessoa que visitou nossas feiras, prestigiou os pequenos empreendedores e fez parte desses momentos. E, claro, um agradecimento muito especial a todos os expositores que estiveram com a gente.'],
+cap:`Em 2026, nossas feiras de artesanato foram palco de encontros, criatividade e muitas histórias. 🧶✨
+
+E ainda tem mais um encontro marcado: a última feira do ano acontece nos dias 19 e 20 de dezembro!
+
+Obrigado a cada pessoa que passou por aqui e prestigiou os pequenos empreendedores, e um obrigado especial a todos os expositores. 💛
+
+Salva esse post pra não esquecer! 📌
+
+📍 Fábula's`},
+{d:11,f:'E',st:'Postado',ca:'postado em 11/12',m:['feira-arte.jpg'],t:'Feira de Artesanato 12 e 13/12',big:'Feira de Artesanato',sub:'12 e 13 de dezembro',a:['#a8693c','#4a2a17'],
+cap:`O Natal fica ainda mais especial quando presenteamos com criatividade, afeto e propósito! 🎄✨
+
+Neste fim de semana, o Fábula’s recebe mais uma edição da nossa Feira de Artesanato, reunindo talentosos expositores e peças feitas à mão, perfeitas para presentear neste Natal.
+
+📅 12 e 13 de dezembro
+⏰ Das 9h às 18h
+📍 Fábula’s Café
+
+Esperamos por você! ❤`,h:[]},
+{d:15,f:'R',st:'Gravado',ca:'gravado em 09/12',v:'cafegelado',t:'Café gelado em clima natalino',big:'Natal no Brasil é sol, calor e café gelado',sub:'Nossas opções geladinhas',a:['#c98a4b','#6b3a1f'],
+rt:['Enquanto o clima natalino toma conta de dezembro, por aqui as temperaturas pedem algo bem refrescante.','E se você é do time que não abre mão de um bom café nem nos dias mais quentes, temos opções geladinhas para deixar seu momento ainda melhor.','Porque no Brasil, o espírito natalino também combina com sol, calor e aquele café gelado que a gente ama!','Escolha seu favorito e venha para o Fábula\'s!'],
+cap:`ICED CAPPUCCINO
+
+Natal no Brasil é sol e calor, e o nosso espírito natalino vem geladinho. Cremoso, refrescante e do jeitinho que o verão pede.
+
+📍 Prç. Dr. Barbosa de Oliveira, 317 - Centro, Taubaté`},
+{d:25,f:'R',st:'Gravado',ca:'gravado em 09/12',v:'noel',t:'Vibes "Querido Pai Noel"',big:'Querido Pai Noel, este ano não quero presente…',sub:'Um cafezinho com a melhor amiga',a:['#a85b3a','#4a2418'],ref:'https://www.instagram.com/reel/DgijVNcvoDx/',
+rt:['Querido Pai Noel, este ano não quero presente, quero um cafezinho com minha melhor amiga toda semana.'],
+cap:`Querido Papai Noel, esse ano o pedido é simples: um café com a melhor amiga toda semana.
+
+Envia pra sua dupla de café.`},
+{d:16,f:'E',st:'Em produção',ca:'arte em produção',t:'Horário de fim de ano',big:'Horário de fim de ano',sub:'Confira nosso funcionamento nas festas',a:['#8a4318','#3d2a1d'],
+cap:``,h:[]},
+{d:17,f:'R',st:'Gravado',ca:'gravado em 09/12',v:'bolo',t:'Bolo de cenoura, o diamante da temporada',big:'O diamante da temporada',sub:'Bolo de cenoura',a:['#d9822b','#6b3a1f'],
+cap:`BOLO DE CENOURA
+
+O diamante da temporada chegou. Fofinho, molhadinho e com a cobertura que não dá pra resistir 🥕
+
+📍 Prç. Dr. Barbosa de Oliveira, 317 - Centro, Taubaté`},
+{d:19,f:'C',st:'A postar',ca:'fotos prontas',m:['torta1.jpg','torta2.jpg','torta3.jpg'],t:'Torta cookie',big:'Você não está triste',sub:'Só precisa de um pedaço de torta cookie',a:['#a8693c','#4a2a17'],
+cap:`Você não está triste, só precisa de um pedaço de torta cookie.
+
+Envia pra quem precisa de um hoje 🍪
+
+📍 Prç. Dr. Barbosa de Oliveira, 317 - Centro, Taubaté`,h:[]},
+{d:22,f:'E',st:'A postar',ca:'foto pronta',m:['baunilha.jpg'],t:'Baunilha latte',big:'Baunilha latte',sub:'',a:['#a8693c','#4a2a17'],
+cap:`BAUNILHA LATTE
+
+Espresso, leite vaporizado e um toque de baunilha. Docinho na medida.
+
+📍 Prç. Dr. Barbosa de Oliveira, 317 - Centro, Taubaté`,h:[]},
+{d:23,f:'R',st:'Gravado',ca:'vídeo pronto',v:'retro',t:'Retrospectiva do Fábula\'s 2026',big:'Retrospectiva Fábula\'s 2026',sub:'Os mais pedidos do ano',a:['#a8693c','#3d2a1d'],
+rt:['Retrospectiva do Fábula\'s','1) bebida mais pedida','2) comida mais pedida','3) sobremesa mais pedida','4) cantinho mais disputado','Agradecemos muito por fazerem parte de mais um capítulo da nossa história. Que venha 2027, com novos encontros, boas histórias e muito café!'],
+cap:`Esse ano teve café de todo dia, mesa disputada, pedido de sempre e muita história contada por aqui.
+
+Cada um desses momentos só existiu porque você veio. Obrigado por fazer parte do nosso 2026. Que venha o próximo capítulo.
+
+📍 Prç. Dr. Barbosa de Oliveira, 317 - Centro, Taubaté`},
+{d:28,f:'R',st:'Gravado',ca:'gravado em 09/12',v:'livros',t:'Clube do Livro: o que lemos em 2026',big:'Um ano de boas histórias no nosso Clube do Livro',sub:'Emma, Bons Tempos, Sete Chaves e O Assassinato',a:['#8c6a4f','#3d2a1d'],
+rt:['Ao longo deste ano, nosso Clube do Livro foi palco de boas histórias, conversas, trocas e encontros especiais.','Passamos pelas páginas de Emma, Bons Tempos, Sete Chaves e O Assassinato (Carol vai resumir brevemente).','E em janeiro tem mais! Um novo ano, novas leituras e muitas histórias para descobrir juntos.','Que tal começar 2027 com esse hábito? Esperamos você no próximo encontro do Clube do Livro do Fábula\'s!'],
+cap:`Um ano de boas histórias no nosso Clube do Livro: Emma, Bons Tempos, Sete Chaves e O Assassinato.
+
+Em janeiro tem mais. Bora começar 2027 lendo junto?
+
+📍 Prç. Dr. Barbosa de Oliveira, 317 - Centro, Taubaté`},
+{d:30,f:'C',st:'A postar',ca:'fotos prontas',m:['soda1.jpg','soda2.jpg','soda3.jpg'],t:'Soda italiana, ótima pedida pro verão',big:'Soda italiana',sub:'Uma ótima pedida pro verão',a:['#2a7fd1','#1d3f35'],
+cap:`SODA ITALIANA
+
+Tem dia que pede café, e tem dia que pede uma taça gelada, colorida e cheia de borbulhas.
+
+Envia pra quem vai dividir essa pausa com você.`,h:[]}
+];
+const PJ=[
+{d:5,f:'R',st:'A gravar',ca:'captar em 12/12',t:'Clube do Livro: convite para janeiro',big:'Comece o ano com novos hábitos e boas histórias',sub:'Encontro de janeiro',a:['#8c6a4f','#2e1a0f'],
+rt:['Que tal começar o ano com novos hábitos, boas histórias e encontros especiais?','Nosso Clube do Livro é o convite perfeito para isso.','E já temos data marcada em janeiro.','Estamos te esperando.'],
+cap:`Comece 2027 com novos hábitos e boas histórias.
+
+O Clube do Livro já tem data marcada em janeiro. Estamos te esperando.
+
+📍 Prç. Dr. Barbosa de Oliveira, 317 - Centro, Taubaté`}
+
+];
+const MS=[{y:2026,m:11,n:'dezembro',l:'Dezembro 2026',p:PD},{y:2027,m:0,n:'janeiro',l:'Janeiro 2027',p:PJ}];
+let mi=(()=>{const t=new Date();return t.getFullYear()==2027?1:0})(),Y,M,MES,P,TD;
+const setM=()=>{({y:Y,m:M,n:MES,p:P}=MS[mi]);const t=new Date();TD=t.getFullYear()==Y&&t.getMonth()==M?t.getDate():0};setM();
+const on={E:1,C:1,R:1};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let byDay={};
+const WA='5512982103530';/* número do WhatsApp da Carol, só dígitos com DDI e DDD, ex.: 5512999999999 */
+const KEY='fabulas-aprovacao-v1';let AP={};try{AP=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){AP={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(AP))}catch(_){}};
+const kid=(y,m,d)=>`${y}-${m+1}-${d}`;
+const pend=p=>p.st!='Postado';
+function resumo(){const L=[];MS.forEach(x=>x.p.filter(pend).sort((a,b)=>a.d-b.d).forEach(p=>{const r=AP[kid(x.y,x.m,p.d)];if(r&&r.s)L.push(`${r.s=='ok'?'✅ Aprovado':'❌ Reprovado'}: ${p.d}/${x.m+1} ${p.t.replace(/\\'/g,"'")}${r.c?` (${r.c})`:''}`)}));return L}
+function bar(){const tot=MS.reduce((n,x)=>n+x.p.filter(pend).length,0);let ok=0,no=0;Object.values(AP).forEach(r=>{if(r.s=='ok')ok++;else if(r.s=='no')no++});
+  const t=encodeURIComponent("Aprovação do calendário Fábula's:\n\n"+resumo().join('\n'));
+  document.getElementById('bar').innerHTML=`<span><b>${ok}</b> ${ok==1?'aprovado':'aprovados'} · <b>${no}</b> ${no==1?'reprovado':'reprovados'} · ${Math.max(tot-ok-no,0)} sem resposta</span><span class="bt">${ok+no?`<a class="wa" href="https://wa.me/${WA}?text=${t}" target="_blank" rel="noopener">Enviar respostas pelo WhatsApp</a><button class="wa sec" id="cpr">Copiar respostas</button>`:'<span>Abra um post e toque em Aprovar ou Reprovar.</span>'}</span>`}
+const wk=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const cal=document.getElementById('cal'),det=document.getElementById('det'),legend=document.getElementById('legend');
+let sel=null;
+const empty=()=>{det.innerHTML=vis().length?'<div class="empty-st">Selecione um dia no calendário<br>para ver os detalhes do post.</div>':`<div class="empty-st">Nenhuma publicação programada<br>para ${MES} ainda.</div>`};
+const tags=p=>[...BASE,...(LJ[cur].h?[LJ[cur].h]:[]),...(p.h||[])].join(' ');
+const ic=k=>`<i class="ic" style="--c:${F[k].c}"></i>`;
+const bb='<svg class="bb" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5"><path d="M20 40h50v22a22 22 0 0 1-22 22h-6a22 22 0 0 1-22-22z" fill="#fff" fill-opacity=".35"/><path d="M70 46h6a9 9 0 0 1 0 18h-7"/><path d="M34 14c-5 6 5 10 0 16M48 10c-5 6 5 10 0 16"/></svg>';
+const capt=d=>{const x=new Date(Y,M,d-2);return `até ${x.getDate()}/${String(x.getMonth()+1).padStart(2,'0')}`};
+function render(){
+  const V=vis();byDay={};V.forEach(p=>byDay[p.d]=p);
+  document.getElementById('lojas').innerHTML=Object.entries(LJ).map(([k,v])=>`<button class="tab" role="tab" data-l="${k}" aria-selected="${k==cur}">${esc(v.n)}</button>`).join('');
+  document.getElementById('meses').innerHTML=MS.map((x,i)=>`<button class="mb" role="tab" data-m="${i}" aria-selected="${i==mi}">${x.l}</button>`).join('');
+  document.getElementById('count').innerHTML=`<b>${V.length}</b> ${V.length==1?'publicação programada':'publicações programadas'}`;
+  legend.innerHTML=Object.entries(F).map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${!!on[k]}">${ic(k)}${v.n}</button>`).join('');
+  const first=new Date(Y,M,1).getDay(),n=new Date(Y,M+1,0).getDate();
+  let h=wk.map(w=>`<div class="wd">${w}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div class="day"></div>';
+  for(let d=1;d<=n;d++){const p=byDay[d];
+    if(p){const v=F[p.f];h+=`<button class="day has${on[p.f]?'':' dim'}${sel==d?' sel':''}${d==TD?' today':''}" data-d="${d}" style="--c:${v.c}" aria-label="${d} de ${MES}, ${v.n}: ${esc(p.t)}"><span class="n"><b>${d}</b></span><span class="ttl">${esc(p.t)}</span><span class="ft"><span class="tg">${v.n}</span>${p.st?`<em class="st ${p.st=='Gravado'||p.st=='Postado'?'G':p.st=='A gravar'||p.st=='Em edição'||p.st=='Em produção'||p.st=='A postar'?'R':'A'}">${p.st=='Gravado'||p.st=='Postado'?'✓ '+p.st.toLowerCase():esc(p.st.toLowerCase())}</em>`:''}${(r=>r&&r.s?`<em class="st ${r.s}">${r.s=='ok'?'✓ aprovado':'✗ reprovado'}</em>`:'')(AP[kid(Y,M,d)])}</span></button>`}
+    else h+=`<div class="day${d==TD?' today':''}"><span class="n"><b>${d}</b></span></div>`}
+  const tail=(7-(first+n)%7)%7;for(let i=0;i<tail;i++)h+='<div class="day"></div>';
+  cal.innerHTML=h;bar();
+}
+function apv(d){const r=AP[kid(Y,M,d)]||{};return `<div class="apv"><button class="ab" data-ap="ok" aria-pressed="${r.s=='ok'}">Aprovar</button><button class="ab" data-ap="no" aria-pressed="${r.s=='no'}">Reprovar</button></div>${r.s=='no'?`<textarea class="cm" id="cm" placeholder="O que precisa mudar?">${esc(r.c||'')}</textarea>`:''}${r.s?'<p class="msg" style="margin:6px 0 4px">Resposta salva. Quando terminar, toque em "Enviar respostas pelo WhatsApp" no topo.</p>':''}`}
+function show(d){
+  sel=d;const p=byDay[d],v=F[p.f];render();
+  const art=`<div class="phone"><div class="ig"><span class="av">F</span>${esc(LJ[cur].u)}</div>
+  ${p.m?`<div class="gal"><div class="tr">${p.m.map(x=>`<div class="sd">${/\.mp4$/.test(x)?`<video src="${esc(x)}" poster="${esc(x.replace('.mp4','.jpg'))}" controls playsinline preload="none"></video>`:`<img src="${esc(x)}" alt="">`}</div>`).join('')}</div>${p.m.length>1?`<button class="nv pv" aria-label="Anterior">‹</button><button class="nv nx" aria-label="Próxima">›</button>`:''}</div>`:p.v?`<div class="art reel vid"><video src="${p.v}.mp4" poster="${p.v}.jpg" controls playsinline preload="none"></video></div>`:`<div class="art${p.f=='R'?' reel':''}" style="--a1:${p.a[0]};--a2:${p.a[1]}">${bb}<span class="brand">${esc(NOME)}</span>${p.f=='R'?'<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></span>':''}<div class="big">${esc(lj(p.big))}</div><div class="sub">${esc(lj(p.sub))}</div></div>`}
+  ${p.f=='C'&&(p.sl||p.m)?`<div class="dots">${(p.sl||p.m).map(()=>'<i></i>').join('')}</div>`:''}</div>`;
+  const rf=p.ref?`<h4>Referência</h4><a class="txt" href="${esc(p.ref)}" target="_blank" rel="noopener" style="color:var(--wine);overflow-wrap:anywhere">${esc(p.ref)}</a>`:'';
+  const sl=p.sl&&p.f=='C'?`<h4>Telas do carrossel</h4><ol class="sl">${p.sl.map(s=>`<li>${esc(lj(s))}</li>`).join('')}</ol>`:'';
+  const rt=p.rt?`<h4>Roteiro <button class="cp" data-copy="rt">Copiar</button></h4><div class="rt">${p.rt.map(s=>`<p>${esc(s)}</p>`).join('')}</div>`:'';
+  const ht=p.h&&p.h.length?`<h4>Hashtags <button class="cp" data-copy="h">Copiar</button></h4><div class="txt" style="color:var(--wine)">${esc(tags(p))}</div>`:'';
+  det.innerHTML=`<div class="in" style="--c:${v.c}"><h3>${esc(p.t)}</h3><dl class="kv"><dt>Perfil</dt><dd>${esc(LJ[cur].n)}</dd><dt>Data</dt><dd>${wk[new Date(Y,M,d).getDay()]}, ${d} de ${MES}</dd><dt>Formato</dt><dd class="c">${v.n}</dd><dt>Status</dt><dd>${esc(p.st||'Programado')}</dd><dt>Captação</dt><dd>${esc(p.ca||capt(d))}</dd></dl>${pend(p)?apv(d):''}${art}${sl}${rf}
+  <h4>Legenda <button class="cp" data-copy="cap">Copiar</button></h4><div class="txt">${esc(lj(p.cap||''))}</div>${ht}</div>`;
+  if(matchMedia('(max-width:900px)').matches)det.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('input',e=>{if(e.target.id=='cm'&&sel){const k=kid(Y,M,sel);AP[k]={...(AP[k]||{}),c:e.target.value.slice(0,500)};save();bar()}});
+document.addEventListener('click',async e=>{
+  const ab=e.target.closest('[data-ap]');if(ab&&sel){const k=kid(Y,M,sel),v=ab.dataset.ap;const r=AP[k]||{};if(r.s==v)delete AP[k];else AP[k]={s:v,c:v=='no'?(r.c||''):''};save();const sc=window.scrollY;show(sel);window.scrollTo(0,sc);if(v=='no'&&AP[k]){const t=document.getElementById('cm');if(t)t.focus({preventScroll:true})}return}
+  if(e.target.id=='cpr'){const b=e.target;try{await navigator.clipboard.writeText("Aprovação do calendário Fábula's:\n\n"+resumo().join('\n'));b.textContent='Copiado!'}catch(_){b.textContent='Não foi possível copiar'}setTimeout(()=>b.textContent='Copiar respostas',1600);return}
+  const nv=e.target.closest('.nv');if(nv){const tr=nv.parentNode.querySelector('.tr');tr.scrollBy({left:(nv.classList.contains('nx')?1:-1)*tr.clientWidth,behavior:'smooth'});return}
+  const mb=e.target.closest('[data-m]');if(mb){mi=+mb.dataset.m;setM();sel=null;render();empty();return}
+  const tb=e.target.closest('[data-l]');if(tb){cur=tb.dataset.l;sel=null;render();empty();return}
+  const c=e.target.closest('.chip');if(c){const k=c.dataset.f;on[k]=on[k]?0:1;render();return}
+  const b=e.target.closest('[data-d]');if(b){show(+b.dataset.d);return}
+  const cp=e.target.closest('.cp');if(cp&&sel){const p=byDay[sel];const k=cp.dataset.copy;const t=k=='cap'?lj(p.cap||''):k=='rt'?p.rt.join('\n\n'):tags(p);
+    try{await navigator.clipboard.writeText(t);cp.textContent='Copiado!'}catch(_){cp.textContent='Selecione e copie'}setTimeout(()=>cp.textContent='Copiar',1600)}
+});
+render();empty();
+}
+</script>
+</body>
+</html>
