@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendário de Conteúdo — Patriciä Beni</title>
+<meta name="claude:search" content="Tem botões de aprovar ou reprovar cada carrossel e enviar as respostas pelo WhatsApp. Calendário de conteúdo para Instagram de uma terapeuta holística e mentora: grade de janeiro com o título de cada post, etiqueta de formato (estático, carrossel, reels ou stories) e status. Clique em um dia para ver o preview no celular, o roteiro, a legenda e as hashtags, e copiá-las. Visual de planner de agência, fundo bege e tipografia Poppins.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light;--bg:#ecebe6;--card:#fff;--ink:#1f1b17;--mute:#6f6a63;--line:#e4e1db;--wine:#8e1538;--est:#8e1538;--car:#2f6b57;--ree:#cc6e0a;--sto:#6b3fa0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:clamp(36px,5vw,60px) 0 0}
+.eyebrow{color:var(--wine);font-size:12.5px;font-weight:500;margin:0 0 8px}
+h1{font-size:clamp(27px,3.6vw,38px);line-height:1.1;margin:0 0 10px;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+.lead{color:var(--mute);margin:0;max-width:60ch;font-size:14.5px}
+.tabs{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-top:34px}
+.tabl{display:flex;gap:22px;flex-wrap:wrap}.tab{font:inherit;font-weight:600;font-size:14px;padding:0 0 11px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);cursor:pointer;min-height:36px}.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--wine)}.tab:focus-visible{outline:2px solid var(--wine)}
+.cnt{color:var(--mute);font-size:13px;padding-bottom:11px}.cnt b{color:var(--wine);font-weight:600}
+.mes{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}.mb{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:36px}.mb[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}.mb:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 18px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--mute);font:inherit;font-size:12px;cursor:pointer;padding:6px 0;min-height:32px}
+.chip[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.ic{flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(31,27,23,.04),0 8px 24px -12px rgba(31,27,23,.08)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wd{font-size:11.5px;font-weight:500;color:var(--mute);text-align:center;padding:12px 0 11px;border-bottom:1px solid var(--line)}
+.day{min-height:108px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 9px 10px;font-size:12px;color:#b3ada5;background:none;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-family:inherit;border-top:0;border-left:0;transition:background .15s}
+.cal>:nth-child(7n){border-right:0}
+.cal>:nth-last-child(-n+7){border-bottom:0}
+.n{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;line-height:20px}
+.n b{font-weight:500}
+.day.today .n b{background:var(--wine);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-weight:600;margin:-1px 0 0 -3px}
+.day.has{cursor:pointer;color:var(--ink)}
+.day.has .n b{font-weight:600}
+.day.has:hover{background:#faf9f6}
+.day.sel{background:color-mix(in srgb,var(--c) 5%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,#fff)}
+.day:focus-visible{outline:2px solid var(--wine);outline-offset:-2px}
+.ttl{font-size:11.5px;font-weight:500;line-height:1.38;color:var(--ink);width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}
+.tg{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:6px;padding:2px 7px 2px 6px;white-space:nowrap}
+.tg::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.ad{font-size:9.5px;font-weight:600;color:#fff;background:#2b5fb3;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.day.dim{opacity:.3}
+.pc{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;width:100%;flex:1;cursor:pointer;border-radius:8px;padding:4px;margin:-4px 0 0 -4px;width:calc(100% + 8px)}.pc+.pc{border-top:1px dashed var(--line);border-radius:0 0 8px 8px;padding-top:6px;margin-top:0}.pc:hover{background:#faf9f6}.pc.sel{background:color-mix(in srgb,var(--c) 6%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,#fff)}.pc.dim{opacity:.3}.pc:focus-visible{outline:2px solid var(--wine)}
+.ft{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.st{font-style:normal;font-size:10px;font-weight:500;white-space:nowrap;color:var(--mute)}
+.st.A{color:#8a847c}.st.G{color:#2f6b57}.st.R{color:#a35608}
+@media(max-width:600px){.st.P{display:block!important;font-size:9px;font-weight:600;white-space:normal}.pc{flex:0;padding:2px;margin:0}.day{min-height:60px;padding:6px 5px}.ttl,.st,.ad{display:none}.tg{font-size:0;padding:0;width:7px;height:7px;background:var(--c);border-radius:50%}.tg::before{display:none}.day.today .n b{width:20px;height:20px}}
+#det{position:sticky;top:16px;padding:22px 22px 24px}
+@media(max-width:900px){#det{position:static}}
+.empty-st{color:var(--mute);text-align:center;padding:96px 16px;font-size:13.5px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px;font-size:12.5px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
+.kv dd.c{color:var(--c)}
+#det h3{font-size:18px;line-height:1.3;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+.phone{background:#151412;border-radius:30px;padding:7px;max-width:232px;margin:4px auto 20px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -16px rgba(31,27,23,.35)}
+.ig{display:flex;align-items:center;gap:7px;color:#fff;font-size:11px;font-weight:500;padding:6px 8px 8px}
+.av{width:20px;height:20px;border-radius:50%;background:#8e1538;display:grid;place-items:center;font-size:9.5px;box-shadow:0 0 0 1.5px #151412,0 0 0 3px #e7a1b4}
+.art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(165deg,var(--a1),var(--a2));color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.art.reel{aspect-ratio:9/16}
+.art.pics{padding:0;background:#000;aspect-ratio:4/5;display:flex;flex-direction:row;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.art.pics img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.art.vid{padding:0;background:#000}.art.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art .big{font-size:18px;line-height:1.18;font-weight:700;text-wrap:balance;position:relative;letter-spacing:-.01em}
+.art .sub{font-size:11.5px;opacity:.85;margin-top:6px;position:relative}
+.art .bb{position:absolute;right:-40px;top:-30px;width:180px;opacity:.18}
+.art .brand{position:absolute;left:16px;top:16px;font-size:10px;font-weight:500;background:rgba(255,255,255,.16);padding:3px 9px;border-radius:99px}
+.art .play{position:absolute;inset:0;margin:auto;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.dots{display:flex;gap:4px;justify-content:center;padding-top:8px}.dots i{width:5px;height:5px;border-radius:50%;background:#555}.dots i:first-child{background:#3fa9f5}
+h4{margin:18px 0 8px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.txt{white-space:pre-wrap;font-size:13.5px;line-height:1.6;color:#3a352f}
+ol.sl{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5;color:#3a352f}ol.sl li{margin:5px 0;padding-left:2px}ol.sl li::marker{color:var(--mute);font-size:12px}
+.cp{font:inherit;font-size:11.5px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:5px 11px;cursor:pointer;min-height:30px;transition:border-color .15s}
+.cp:hover{border-color:#cfcac2}
+.cp:focus-visible,.chip:focus-visible{outline:2px solid var(--wine)}
+@media(prefers-reduced-motion:no-preference){#det .in{animation:f .25s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+.apv{display:flex;gap:8px;margin:0 0 8px}.ab{flex:1;font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 10px;cursor:pointer;min-height:44px}
+.ab[data-ap=ok][aria-pressed=true]{background:#2f6b57;border-color:#2f6b57;color:#fff}.ab[data-ap=no][aria-pressed=true]{background:#a8113a;border-color:#a8113a;color:#fff}.ab:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.msg{font-size:12.5px;color:var(--mute)}
+.cm{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:70px;resize:vertical}
+.st.ok{color:#2f6b57}.st.no{color:#a8113a}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:13px;color:var(--mute)}
+.bar b{color:var(--ink);font-weight:600}.bar .bt{display:flex;gap:8px;flex-wrap:wrap}
+.wa{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:10px;padding:9px 14px;min-height:40px;background:var(--ink);color:#fff;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.wa.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:28px 16px 44px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">Planejamento de conteúdo</p>
+<h1>Patriciä Beni — calendário de dezembro e janeiro</h1>
+<p class="lead">Rascunho para aprovação. Clique em um post para ver o preview e a legenda e toque em Aprovar ou Reprovar. No fim, envie as respostas pelo WhatsApp. Os posts marcados com "Anúncio" também vão para o tráfego pago. Aos domingos, o Reels do tarot é gravado e postado pela Patriciä.</p>
+<div class="tabs"><div class="tabl" role="tablist" id="lojas"></div><div class="cnt" id="count"></div></div>
+<div class="mes" id="meses" role="tablist" aria-label="Mês"></div>
+<div class="legend" id="legend"></div>
+<div class="bar" id="bar"></div>
+</div></header>
+
+<main class="wrap">
+<div class="grid2">
+<section aria-label="Calendário do mês">
+  <div class="box"><div class="cal" id="cal"></div></div>
+</section>
+<aside class="box" id="det" aria-live="polite"></aside>
+</div>
+</main>
+
+<footer>Planejamento — Agência FBK3</footer>
+
+<script>
+{
+const F={E:{n:'Estático',c:'var(--est)'},C:{n:'Carrossel',c:'var(--car)'},R:{n:'Reels',c:'var(--ree)'},S:{n:'Stories',c:'var(--sto)'}};
+const LJ={P:{n:'Instagram @patriciabeni_',u:'patriciabeni_',h:'#PatriciaBeni'}};let cur='P';
+const BASE=['#TerapeutaHolistica','#MesaRadionica'];
+const NOME='Patriciä Beni';
+const vis=()=>P;
+const WA='Anúncio: "Me chama no WhatsApp que eu te conto como começar."';
+const V=['#8e1538','#d9577f'],VR=['#5b0f26','#8e1538'],ROSA=['#c2446b','#f0a3b8'],SOLAR=['#b5562a','#e9a23b'],MAR=['#1f4e5f','#4c9a9a'],LIL=['#4b2a6b','#9a6bc4'];
+/* {d,f,st,ads,pub,obj,pil,t,big,sub,a,sl,cap,cta,h,obs} */
+const PJ=[
+{d:5,f:'C',st:'Aprovado',ca:'arte pronta',im:['mesa-1','mesa-2','mesa-3','mesa-4','mesa-5','mesa-6'],pub:'Terapeutas',pil:'Método Mesas PB™',t:'Carrossel: qual Mesa está te chamando?',
+cap:`Sempre me perguntam por qual Mesa começar, e eu costumo devolver com outra pergunta: o que está pedindo a sua atenção agora? Passa pelas telas com calma e repara em qual delas mexeu com você. Depois me chama no direct, que a gente conversa sobre o seu momento. 💎`,h:[]},
+{d:4,f:'R',st:'Gravado',ads:1,pub:'Ambos',pil:'Relacionamento',t:'Ai que saco: vibração negativa (como usar)',big:'Ai que saco!',sub:'Vibração negativa: como usar',a:LIL,
+cap:`Nem todo dia é leve. E tudo bem. O que importa é o que você faz com essa vibração. 💫
+
+Salva pra lembrar no próximo dia difícil.`,h:[]},
+{d:7,f:'R',st:'Gravado',ads:1,pub:'Terapeutas',pil:'História e autoridade',t:'Roteiro 06: autoridade e metodologia autoral',big:'Antes de escolher sua próxima formação…',sub:'Conheça quem vai te ensinar',a:VR,
+cap:`14 anos de caminhada e um método que nasceu na prática. 💎
+
+Clique no link e conheça minha metodologia.`,h:[]}
+];
+PJ.sort((x,y)=>x.d-y.d);
+const PD=[
+{d:1,f:'R',st:'Postado',ca:'já postado em 01/12',v:'jornada',pub:'Ambos',pil:'História e autoridade',t:'Quem sou eu',
+cap:`Hoje eu vim te contar um pouco mais sobre a minha jornada.
+
+Como terapeuta e mentora, ajudo mulheres a se conhecerem melhor e a construírem uma relação mais leve consigo mesmas.`,h:[]},
+{d:3,f:'R',st:'Postado',ca:'já postado em 03/12',v:'portal-1212',pub:'Ambos',pil:'Método Mesas PB™',t:'Portal Energético 12/12 com as Mesas Multidimensionais',
+cap:`O último Portal Energético de 2026 está chegando ✨
+
+No dia 12/12, vamos nos reunir para uma dinâmica especial com todas minhas Mesas Multidimensionais um momento de conexão, limpeza energética e intenção para abrir espaço ao novo e atrair prosperidade.
+Limpeza de cpf e cnpj quebra de padrões e abertura de caminho para um 2027 abundante 💎🗝️
+
+Sua participação por R$ 97.
+Me chama no direct @patriciabeni_ para garantir sua vaga 💫`,h:[]},
+{d:7,f:'R',st:'Postado',ca:'já postado em 07/12',v:'portal-tarot2',pub:'Ambos',pil:'Tarot',t:'Portal 12/12: Mandala Cigana e Tarot',big:'O último Portal Energético de 2026',sub:'12/12 · Mandala Cigana e Tarot',a:['#4b2a6b','#8e1538'],
+cap:`O último Portal Energético de 2026 está chegando! ✨
+
+No dia 12/12, teremos uma vivência especial com a Mandala Cigana e o Tarot, para limpar energias, renovar intenções e atrair prosperidade.
+
+Investimento: R$ 97.
+
+Me chama no direct e garanta sua vaga! 💫`,h:[]},
+{d:9,f:'C',st:'Postado',ca:'já postado em 09/12',im:['portal-c1','portal-c2','portal-c3'],pub:'Ambos',pil:'Método Mesas PB™',t:'Portal 12/12: último portal energético do ano',
+cap:`O Portal 12/12 é um convite para pausar, se reconectar e abrir espaço para novos ciclos. ✨
+
+Um momento especial de conexão e intenção, com a energia da Mandala Cigana e do Tarot, para acolher o que precisa ser transformado e direcionar seus próximos passos.
+
+Um momento de renovação e possibilidades! 💫`,h:[]},
+{d:14,f:'R',st:'Postado',ca:'já postado em 14/12',v:'pendulo2',pub:'Terapeutas',pil:'Método Mesas PB™',t:'Movimento do pêndulo',big:'O movimento do pêndulo',sub:'Mesas Multidimensionais autorais',a:['#1f4e5f','#4c9a9a'],
+cap:`O que diferencia uma terapeuta é também a escolha consciente das ferramentas que utiliza em seus atendimentos.
+
+Minhas Mesas Multidimensionais são autorais e cada gráfico é desenvolvido com uma proposta específica de trabalho energético.
+
+Quer se destacar? Me chame no direct.`,h:[]},
+{d:17,f:'C',st:'Postado',ca:'já postado em 17/12',im:['manifeste-1','manifeste-2','manifeste-3','manifeste-4','manifeste-5'],pub:'Ambos',pil:'Método Mesas PB™',t:'Manifeste 2027 (início 21/12, R$ 27)',
+cap:`2027 não começa em 1º de janeiro. Começa quando você decide mudar por dentro. 💎
+
+São 21 dias juntas, a partir de 21/12, por R$ 27.
+
+Envie MANIFESTE no direct e garanta sua vaga! 💫`,h:['#Manifestacao','#Prosperidade']},
+{d:22,f:'C',st:'A definir',pub:'Terapeutas',pil:'Método Mesas PB™',t:'Carrossel: novas formações, um novo ano profissional',big:'Novas formações. Novas possibilidades.',sub:'Um novo ano profissional',a:LIL,
+cap:`Que tal começar 2027 com uma ferramenta nova nos seus atendimentos? ✨
+
+Envie FORMAÇÃO no meu direct e eu te ajudo a escolher por onde começar.`,h:['#FormacaoTerapeutica','#Terapeuta']},
+{d:24,f:'E',st:'Aprovado',ca:'arte pronta',im:['natal'],pub:'Ambos',pil:'Relacionamento',t:'Post de Natal',
+cap:`Hoje eu só quero te desejar uma noite gostosa, daquelas em que a conversa se estende e ninguém tem pressa de ir embora. Obrigada por ter caminhado comigo este ano, de coração. Feliz Natal para você e para quem você ama! ✨`,h:[]},
+{d:29,f:'C',st:'Aprovado',ca:'arte pronta',im:['ritual-1','ritual-2','ritual-3','ritual-4','ritual-5','ritual-6'],pub:'Ambos',pil:'Constelação',t:'Carrossel: ritual da virada',
+cap:`Antes da correria da ceia e dos fogos, tira um tempinho só para você. Eu gosto de fazer esse ritual com calma, uma vela acesa e o celular longe, porque é nesse silêncio que a gente entende o que quer levar para o ano que vem. Salva para fazer na virada e depois me conta como foi. ✨`,h:[]},
+{d:23,f:'R',st:'Gravado',ads:1,v:'tudo-comigo2',pub:'Ambos',pil:'Dores e crenças',t:'Parece que tudo acontece comigo',big:'Parece que tudo acontece comigo?',sub:'Padrões que se repetem',a:VR,
+cap:`Quando tudo parece acontecer só com você, não é azar. É padrão. 💎
+
+Me chama no direct que eu te conto como começar a quebrar esse ciclo.`,h:[]},
+{d:26,f:'R',st:'Gravado',ads:1,pub:'Terapeutas',pil:'Bastidores e produto',t:'Roteiro 03: o que vem no Portal Diamante',big:'O que está incluso na formação?',sub:'Portal Diamante',a:LIL,
+cap:`Tudo o que você recebe pra começar a operar as Mesas, do primeiro passo ao certificado. 💎
+
+Clique no link e fale comigo.`,h:[]},
+{d:28,f:'R',st:'Gravado',ads:1,pub:'Quem sente o chamado',pil:'Prova social',t:'Roteiro 01: advogada que virou terapeuta',big:'Ela era advogada.',sub:'Largou tudo pra operar a minha mesa',a:VR,
+cap:`Ela não tinha formação na área quando começou. Hoje, não se arrepende. 💎
+
+E se 2027 for o começo da sua nova trajetória?
+Clique no link e converse comigo.`,h:[]},
+{d:30,f:'R',st:'Gravado',ads:1,pub:'Ambos',pil:'Dores e crenças',t:'O dinheiro vibra na frequência alta',big:'O dinheiro vibra na frequência alta',sub:'Prosperidade',a:SOLAR,
+cap:`Dinheiro também é energia. E ele responde à frequência em que você vibra. ✨
+
+Me chama no direct e vamos entrar em 2027 em outra vibração.`,h:[]},
+{d:27,f:'C',st:'Aprovado',ca:'arte pronta',im:['culpa-1','culpa-2','culpa-3','culpa-4','culpa-5b','culpa-6'],pub:'Terapeutas',pil:'Dores e crenças',t:'Carrossel: culpa na hora de cobrar',
+cap:`Por muito tempo eu ouvi terapeutas maravilhosas pedindo quase licença para falar o preço da sessão. E, quando a gente olha com carinho, percebe que essa trava quase nunca é sobre dinheiro. Se você se viu aqui, me conta nos comentários, e manda para aquela amiga que vive dando desconto. 🤍`,h:[]}
+];
+const MS=[{y:2026,m:11,n:'dezembro',l:'Dezembro 2026',p:PD},{y:2027,m:0,n:'janeiro',l:'Janeiro 2027',p:PJ}];
+let mi=1,Y,M,MES,P,TD;
+const setM=()=>{({y:Y,m:M,n:MES,p:P}=MS[mi]);const t=new Date();TD=t.getFullYear()==Y&&t.getMonth()==M?t.getDate():0};setM();
+const on={E:1,C:1,R:1,S:1};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let byDay={};
+const WAN='5512982103530';
+const KEY='patricia-aprovacao-v1';let AP={};try{AP=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){AP={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(AP))}catch(_){}};
+const kid=(y,m,p)=>`${y}-${m+1}-${p.d}-${p.t}`;
+const pend=p=>p.st!='Postado'&&(p.f=='C'||p.v=='tudo-comigo2');
+function resumo(){const L=[];MS.forEach(x=>x.p.filter(pend).slice().sort((a,b)=>a.d-b.d).forEach(p=>{const r=AP[kid(x.y,x.m,p)];if(r&&r.s)L.push(`${r.s=='ok'?'✅ Aprovado':'❌ Reprovado'}: ${p.d}/${x.m+1} ${p.t}${r.c?` (${r.c})`:''}`)}));return L}
+const msgTxt=()=>"Aprovação do calendário Patriciä Beni:\n\n"+resumo().join('\n');
+function bar(){const tot=MS.reduce((n,x)=>n+x.p.filter(pend).length,0);let ok=0,no=0;MS.forEach(x=>x.p.filter(pend).forEach(p=>{const r=AP[kid(x.y,x.m,p)];if(r&&r.s=='ok')ok++;else if(r&&r.s=='no')no++}));
+  document.getElementById('bar').innerHTML=`<span><b>${ok}</b> ${ok==1?'aprovado':'aprovados'} · <b>${no}</b> ${no==1?'reprovado':'reprovados'} · ${Math.max(tot-ok-no,0)} sem resposta</span><span class="bt">${ok+no?`<a class="wa" href="https://wa.me/${WAN}?text=${encodeURIComponent(msgTxt())}" target="_blank" rel="noopener">Enviar respostas pelo WhatsApp</a><button class="wa sec" id="cpr">Copiar respostas</button>`:'<span>Abra um carrossel ou o vídeo de 23/12 e toque em Aprovar ou Reprovar.</span>'}</span>`}
+function apv(p){const r=AP[kid(Y,M,p)]||{};return `<div class="apv"><button class="ab" data-ap="ok" aria-pressed="${r.s=='ok'}">Aprovar</button><button class="ab" data-ap="no" aria-pressed="${r.s=='no'}">Reprovar</button></div>${r.s=='no'?`<textarea class="cm" id="cm" placeholder="O que precisa mudar?">${esc(r.c||'')}</textarea>`:''}${r.s?'<p class="msg" style="margin:6px 0 12px">Resposta salva. Quando terminar, toque em "Enviar respostas pelo WhatsApp" no topo.</p>':''}`}
+const wk=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const cal=document.getElementById('cal'),det=document.getElementById('det'),legend=document.getElementById('legend');
+let sel=null;
+const empty=()=>{det.innerHTML=vis().length?'<div class="empty-st">Selecione um dia no calendário<br>para ver os detalhes do post.</div>':`<div class="empty-st">Nenhuma publicação programada<br>para ${MES} ainda.</div>`};
+const tags=p=>[...BASE,LJ[cur].h,...p.h.slice(0,2)].join(' ');
+const ic=k=>`<i class="ic" style="--c:${F[k].c}"></i>`;
+const bb='<svg class="bb" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="50" cy="50" r="16"/><circle cx="50" cy="34" r="16"/><circle cx="50" cy="66" r="16"/><circle cx="36" cy="42" r="16"/><circle cx="64" cy="42" r="16"/><circle cx="36" cy="58" r="16"/><circle cx="64" cy="58" r="16"/><circle cx="50" cy="50" r="32"/></svg>';
+const capt=d=>{const x=new Date(Y,M,d-2);return `até ${x.getDate()}/${String(x.getMonth()+1).padStart(2,'0')}`};
+const stc=s=>s=='Postado'?'G P':s=='Gravado'?'G':s=='A gravar'||s=='Em edição'||s=='Roteiro pronto'||s=='Roteiro aprovado'?'R':'A';
+function render(){
+  const Vv=vis();byDay={};Vv.forEach(p=>(byDay[p.d]=byDay[p.d]||[]).push(p));
+  document.getElementById('lojas').innerHTML=Object.entries(LJ).map(([k,v])=>`<button class="tab" role="tab" data-l="${k}" aria-selected="${k==cur}">${v.n}</button>`).join('');
+  document.getElementById('meses').innerHTML=MS.map((x,i)=>`<button class="mb" role="tab" data-m="${i}" aria-selected="${i==mi}">${x.l}</button>`).join('');
+  const na=Vv.filter(p=>p.ads).length;
+  const np=Vv.filter(p=>p.st=='Postado').length;document.getElementById('count').innerHTML=np==Vv.length?`<b>${np}</b> publicações já postadas`:`<b>${Vv.length}</b> publicações programadas · <b>${na}</b> para anúncio`;
+  legend.innerHTML=Object.entries(F).map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${!!on[k]}">${ic(k)}${v.n}</button>`).join('');
+  const first=new Date(Y,M,1).getDay(),n=new Date(Y,M+1,0).getDate();
+  let h=wk.map(w=>`<div class="wd">${w}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div class="day"></div>';
+  const card=(p,k,d)=>{const v=F[p.f];return `<button class="pc${on[p.f]?'':' dim'}${sel==k?' sel':''}" data-k="${k}" style="--c:${v.c}" aria-label="${d} de ${MES}, ${v.n}: ${esc(p.t)}"><span class="ttl">${esc(p.t)}</span><span class="ft"><span class="tg">${v.n}</span>${p.ads?'<span class="ad">Anúncio</span>':''}${p.st?`<em class="st ${stc(p.st)}">${stc(p.st)=='G'?'✓ '+p.st.toLowerCase():esc(p.st.toLowerCase())}</em>`:''}${(a=>pend(p)&&a&&a.s?`<em class="st ${a.s}">${a.s=='ok'?'✓ aprovado':'✗ reprovado'}</em>`:'')(AP[kid(Y,M,p)])}</span></button>`};
+  for(let d=1;d<=n;d++){const ps=byDay[d];
+    if(ps){h+=`<div class="day has${d==TD?' today':''}"><span class="n"><b>${d}</b></span>${ps.map((p,i)=>card(p,d+'.'+i,d)).join('')}</div>`}
+    else h+=`<div class="day${d==TD?' today':''}"><span class="n"><b>${d}</b></span></div>`}
+  const tail=(7-(first+n)%7)%7;for(let i=0;i<tail;i++)h+='<div class="day"></div>';
+  cal.innerHTML=h;bar();
+}
+function show(k){
+  sel=k;const [d,ix]=k.split('.').map(Number);const p=byDay[d][ix],v=F[p.f];render();
+  const tall=p.f=='R'||p.f=='S';
+  const art=`<div class="phone"><div class="ig"><span class="av">P</span>${LJ[cur].u}</div>
+  ${p.im?`<div class="art pics" tabindex="0" aria-label="Telas do carrossel, role para o lado">${p.im.map((x,i)=>`<img src="${x}.jpg" alt="Tela ${i+1} do carrossel" loading="lazy">`).join('')}</div>`:p.v?`<div class="art reel vid"><video src="${p.v}-w.mp4" poster="${p.v}.jpg" controls playsinline preload="metadata"></video></div>`:`<div class="art${tall?' reel':''}" style="--a1:${p.a[0]};--a2:${p.a[1]}">${bb}<span class="brand">${esc(NOME)}</span>${p.f=='R'?'<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l14 8-14 8z"/></svg></span>':''}<div class="big">${esc(p.big)}</div><div class="sub">${esc(p.sub)}</div></div>`}
+  ${(p.f=='C'||p.f=='S')&&p.sl?`<div class="dots">${p.sl.map(()=>'<i></i>').join('')}</div>`:''}</div>`;
+  const lbl={C:'Telas do carrossel',R:'Roteiro',S:'Sequência de stories',E:'Arte'}[p.f];
+  const sl=false?`<h4>${lbl}</h4><ol class="sl">${p.sl.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'';
+  const ob=false?`<h4>Observações</h4><div class="txt">${esc(p.obs)}</div>`:'';
+  const ht=p.h&&p.h.length?`<h4>Hashtags <button class="cp" data-copy="h">Copiar</button></h4><div class="txt" style="color:var(--wine)">${esc(tags(p))}</div>`:'';
+  det.innerHTML=`<div class="in" style="--c:${v.c}"><h3>${esc(p.t)}</h3><dl class="kv"><dt>Data</dt><dd>${wk[new Date(Y,M,d).getDay()]}, ${d} de ${MES}</dd><dt>Formato</dt><dd class="c">${v.n}</dd><dt>Pilar</dt><dd>${esc(p.pil)}</dd><dt>Público</dt><dd>${esc(p.pub)}</dd><dt>Objetivo</dt><dd>${p.ads?'Orgânico + anúncio':'Orgânico'}</dd><dt>Status</dt><dd>${esc(p.st||'Programado')}</dd><dt>Captação</dt><dd>${esc(p.ca||capt(d))}</dd></dl>${pend(p)?apv(p):''}${art}${sl}${ob}
+  <h4>Legenda <button class="cp" data-copy="cap">Copiar</button></h4><div class="txt">${esc(p.cap||'')}</div>${ht}</div>`;
+  if(matchMedia('(max-width:900px)').matches)det.scrollIntoView({behavior:'smooth',block:'start'});
+}
+const cur_=()=>{const [d,i]=sel.split('.').map(Number);return byDay[d][i]};
+document.addEventListener('input',e=>{if(e.target.id=='cm'&&sel){const k=kid(Y,M,cur_());AP[k]={...(AP[k]||{}),c:e.target.value.slice(0,500)};save();bar()}});
+document.addEventListener('click',async e=>{
+  const ab=e.target.closest('[data-ap]');if(ab&&sel){const k=kid(Y,M,cur_()),v=ab.dataset.ap;const q=AP[k]||{};if(q.s==v)delete AP[k];else AP[k]={s:v,c:v=='no'?(q.c||''):''};save();const sc=window.scrollY;show(sel);window.scrollTo(0,sc);if(v=='no'&&AP[k]){const t=document.getElementById('cm');if(t)t.focus({preventScroll:true})}return}
+  if(e.target.id=='cpr'){const b=e.target;try{await navigator.clipboard.writeText(msgTxt());b.textContent='Copiado!'}catch(_){b.textContent='Não foi possível copiar'}setTimeout(()=>b.textContent='Copiar respostas',1600);return}
+  const mb=e.target.closest('[data-m]');if(mb){mi=+mb.dataset.m;setM();sel=null;render();empty();return}
+  const tb=e.target.closest('[data-l]');if(tb){cur=tb.dataset.l;sel=null;render();empty();return}
+  const c=e.target.closest('.chip');if(c){const k=c.dataset.f;on[k]=on[k]?0:1;render();return}
+  const b=e.target.closest('[data-k]');if(b){show(b.dataset.k);return}
+  const cp=e.target.closest('.cp');if(cp&&sel){const [sd,si]=sel.split('.').map(Number);const p=byDay[sd][si];const t=cp.dataset.copy=='cap'?(p.cap||''):tags(p);
+    try{await navigator.clipboard.writeText(t);cp.textContent='Copiado!'}catch(_){cp.textContent='Selecione e copie'}setTimeout(()=>cp.textContent='Copiar',1600)}
+});
+render();empty();
+}
+</script>
+</body>
+</html>
